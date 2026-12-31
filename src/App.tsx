@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@noah-eunsoo/react-ui';
-import { Pin, PinOff, Plus, Trash2 } from 'lucide-react';
+import { Pin, Plus, Trash2 } from 'lucide-react';
 import { IconButton } from './design-system/local/icon-button';
 import styles from './App.module.css';
 
@@ -87,12 +87,12 @@ export function App() {
           <li key={memo.id} className={styles.card}>
             <p id={`memo-${memo.id}`}>{memo.text}</p>
             <div className={styles.actions}>
-              {/* 상태가 바뀌면 아이콘과 이름을 함께 바꾼다 */}
+              {/* 아이콘은 지금 상태(채워진 핀 = 고정됨), 이름은 누르면 일어날 동작을 나타낸다 */}
               <IconButton
                 variant="ghost"
                 size="sm"
                 label={memo.pinned ? '고정 풀기' : '고정'}
-                icon={memo.pinned ? <PinOff /> : <Pin />}
+                icon={<Pin fill={memo.pinned ? 'currentColor' : 'none'} />}
                 aria-describedby={`memo-${memo.id}`}
                 onClick={() => togglePin(memo.id)}
               />
