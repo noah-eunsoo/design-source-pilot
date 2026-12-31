@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Button } from '@noah-eunsoo/react-button';
+import { Button } from '@noah-eunsoo/react-ui';
 import { Pin, PinOff, Plus, Trash2 } from 'lucide-react';
 import styles from './App.module.css';
 
