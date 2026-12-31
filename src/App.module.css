@@ -73,16 +73,19 @@
   list-style: none;
 }
 .card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-spacing-gap-md);
   padding: var(--ds-spacing-inset-lg);
   border: var(--ds-border-width-default) solid var(--ds-color-border-default);
   border-radius: var(--ds-radius-container);
   background: var(--ds-color-background-subtle);
 }
 .card p {
-  margin: 0 0 var(--ds-spacing-gap-sm);
-}
-.actions {
-  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+  /* 한 줄일 때 글의 가운데를 버튼의 가운데에 맞춘다 */
+  margin: calc((var(--ds-size-control-sm) - 1em * var(--ds-font-body-md-line-height)) / 2) 0;
 }
 .dialog {
   box-sizing: border-box;

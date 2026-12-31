@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@noah-eunsoo/react-ui';
-import { Pin, PinOff, Plus, Trash2 } from 'lucide-react';
+import { Pin, Plus, Trash2 } from 'lucide-react';
+import { IconButton } from './design-system/local/icon-button';
 import styles from './App.module.css';
 
 type Memo = { id: number; text: string; pinned: boolean };
@@ -86,19 +87,20 @@ export function App() {
           <li key={memo.id} className={styles.card}>
             <p id={`memo-${memo.id}`}>{memo.text}</p>
             <div className={styles.actions}>
-              <Button
+              {/* 아이콘은 지금 상태(채워진 핀 = 고정됨), 이름은 누르면 일어날 동작을 나타낸다 */}
+              <IconButton
                 variant="ghost"
                 size="sm"
                 label={memo.pinned ? '고정 풀기' : '고정'}
-                iconStart={memo.pinned ? <PinOff /> : <Pin />}
+                icon={<Pin fill={memo.pinned ? 'currentColor' : 'none'} />}
                 aria-describedby={`memo-${memo.id}`}
                 onClick={() => togglePin(memo.id)}
               />
-              <Button
+              <IconButton
                 variant="ghost"
                 size="sm"
                 label="삭제"
-                iconStart={<Trash2 />}
+                icon={<Trash2 />}
                 aria-describedby={`memo-${memo.id}`}
                 onClick={() => setDeleting(memo)}
               />
