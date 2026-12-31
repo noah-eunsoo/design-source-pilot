@@ -173,7 +173,7 @@ export function App() {
 
       <form className={styles.form} onSubmit={add} noValidate>
         <div className={styles.field}>
-          <Label htmlFor="title" label="제목" required />
+          <Label htmlFor="title" label="제목" showRequired />
           <Input
             id="title"
             ref={titleRef}
@@ -251,7 +251,7 @@ export function App() {
 
       {done.length > 0 && (
         <Accordion className={styles.done} headingLevel="2">
-          <AccordionItem value="done" title={`완료한 메모 ${done.length}개`}>
+          <AccordionItem itemId="done" heading={`완료한 메모 ${done.length}개`}>
             <ul className={styles.list}>{done.map(card)}</ul>
           </AccordionItem>
         </Accordion>
@@ -259,8 +259,8 @@ export function App() {
 
       <Dialog
         open={confirming}
-        title="메모를 삭제할까요?"
-        onClose={() => setConfirming(false)}
+        heading="메모를 삭제할까요?"
+        onCloseRequest={() => setConfirming(false)}
         aria-describedby="delete-note"
         actions={
           <>
