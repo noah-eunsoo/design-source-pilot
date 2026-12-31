@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Button } from '@noah-eunsoo/react-ui';
+import { Button, IconButton } from '@noah-eunsoo/react-ui';
 import { Pin, Plus, Trash2 } from 'lucide-react';
-import { IconButton } from './design-system/local/icon-button';
 import styles from './App.module.css';
 
 type Memo = { id: number; text: string; pinned: boolean };
