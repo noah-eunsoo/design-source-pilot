@@ -3,7 +3,7 @@
 [design-source](https://github.com/noah-eunsoo/design-source)를 실제 서비스처럼 설치해서 써 보는 저장소입니다. 간단한 메모 화면 하나로 확인합니다.
 
 - 컴포넌트는 `@noah-eunsoo/react-ui` 하나로 설치합니다. 디자인 토큰은 함께 설치됩니다. 컴포넌트 코드는 고치지 않습니다.
-- 패키지로 해결되지 않는 아이콘만 있는 버튼은 Button을 [설치형으로 복사](https://github.com/noah-eunsoo/design-source/blob/main/docs/copy-install.md)해 `src/design-system/local/icon-button/`에 새로 만들었습니다([이유](https://github.com/noah-eunsoo/design-source/issues/7)). 원본에 들어가면 지웁니다.
+- 아이콘만 있는 버튼(`IconButton`)은 이 저장소에서 복사본으로 먼저 써 본 뒤 design-source에 [역기여](https://github.com/noah-eunsoo/design-source/issues/7)했습니다. `react-ui` 1.1.0부터 패키지의 것을 쓰고, 복사본은 지웠습니다.
 - 브랜드 색은 `src/theme.css`에서만 바꿉니다(보라색).
 
 | 라이트 | 다크 |
