@@ -1,0 +1,98 @@
+/* 의미 토큰(--ds-*)만 쓴다. 예외: 글줄 길이(ch) */
+:global(body) {
+  margin: 0;
+  background: var(--ds-color-background-default);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-body-md-family);
+  font-size: var(--ds-font-body-md-size);
+  font-weight: var(--ds-font-body-md-weight);
+  line-height: var(--ds-font-body-md-line-height);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.page {
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: var(--ds-spacing-layout-md) var(--ds-spacing-inset-lg);
+}
+.header,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-gap-sm);
+}
+.header {
+  justify-content: space-between;
+}
+.page h1,
+.dialog h2 {
+  margin: 0;
+  font-size: var(--ds-font-heading-lg-size);
+  font-weight: var(--ds-font-heading-lg-weight);
+  line-height: var(--ds-font-heading-lg-line-height);
+}
+.dialog h2 {
+  font-size: var(--ds-font-heading-sm-size);
+}
+.form {
+  margin-top: var(--ds-spacing-layout-sm);
+}
+.form label {
+  display: block;
+  margin-bottom: var(--ds-spacing-gap-sm);
+  font-size: var(--ds-font-body-sm-size);
+}
+.form input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: var(--ds-size-control-md);
+  padding: 0 var(--ds-spacing-inset-md);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-color-background-default);
+  color: inherit;
+  font: inherit;
+}
+.form input:focus-visible {
+  outline: var(--ds-border-width-strong) solid var(--ds-color-border-focus);
+  outline-offset: var(--ds-border-width-default);
+}
+.message {
+  min-height: calc(1em * var(--ds-font-body-sm-line-height));
+  margin: var(--ds-spacing-gap-sm) 0 var(--ds-spacing-gap-lg);
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-body-sm-size);
+}
+.list {
+  display: grid;
+  gap: var(--ds-spacing-gap-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  padding: var(--ds-spacing-inset-lg);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-container);
+  background: var(--ds-color-background-subtle);
+}
+.card p {
+  margin: 0 0 var(--ds-spacing-gap-sm);
+}
+.actions {
+  justify-content: flex-end;
+}
+.dialog {
+  box-sizing: border-box;
+  width: min(40ch, calc(100% - var(--ds-spacing-layout-sm)));
+  padding: var(--ds-spacing-inset-xl);
+  border: var(--ds-border-width-default) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-container);
+  background: var(--ds-color-background-default);
+  color: inherit;
+}
+.dialog .row {
+  justify-content: flex-end;
+}

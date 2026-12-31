@@ -1,0 +1,94 @@
+/*
+ * 메모 서비스의 테마. 보라색 브랜드를 입힌다.
+ * @noah-eunsoo/tokens 의 theme.example.css 를 복사해 만들었다. 방법 B(원색 팔레트 교체)를 썼다.
+ * 컴포넌트 코드는 고치지 않는다. 바꿀 수 있는 변수: design-source 의 docs/theming.md
+ */
+
+:root {
+  /* ── 방법 A. 의미 토큰만 조정 (일부 색만 바꿀 때) ─────────────────────────
+   * 컴포넌트가 직접 쓰는 변수입니다. 원색 변수를 참조하거나 값을 직접 넣을 수 있습니다.
+   * 바꾼 뒤 글자·배경 조합의 명도 대비(WCAG AA 4.5:1, UI 요소 3:1)를 확인하세요.
+   */
+  /* --ds-color-primary: #0f766e; */
+  /* --ds-color-primary-hover: #115e59; */
+  /* --ds-color-primary-pressed: #134e4a; */
+  /* --ds-color-text-on-primary: var(--ds-color-white); */
+  /* --ds-color-text-on-pressed: var(--ds-color-white); */
+  /* --ds-color-border-focus: var(--ds-color-primary); */
+  /* --ds-color-border-focus-gap: var(--ds-color-white); */
+
+  /* ── 방법 B. 원색 팔레트 교체 (브랜드 색 전체를 바꿀 때) ───────────────────
+   * 의미 토큰은 원색을 참조하므로, 원색 단계를 바꾸면 그 색을 쓰는 의미 토큰이 함께 바뀝니다.
+   * 현재 의미 토큰의 원색 참조 (라이트):
+   *   primary → sky.400, primary-hover → sky.500, background.hover → sky.100,
+   *   primary-pressed · background.pressed → navy.600, text.on-pressed → white,
+   *   text.default · text.on-primary · border.strong · border.focus → navy.900,
+   *   border.default → navy.100, background.disabled → gray.200, border.disabled → gray.300,
+   *   text.disabled → gray.400, text.aria-disabled → gray.600
+   *   text.subtle → gray.600, background.subtle → gray.50, danger · status.danger → red.600,
+   *   danger-hover → red.700, danger-pressed → red.800,
+   *   status.success → green.700, status.warning → yellow.700
+   * 예: 배경 색 sky와 글자 · 포커스 색 navy의 단계 전체(50~900)를 교체합니다.
+   */
+  --ds-color-sky-50: #f5f3ff;
+  --ds-color-sky-100: #ede9fe;
+  --ds-color-sky-200: #ddd6fe;
+  --ds-color-sky-300: #c4b5fd;
+  --ds-color-sky-400: #a78bfa;
+  --ds-color-sky-500: #8b5cf6;
+  --ds-color-sky-600: #7c3aed;
+  --ds-color-sky-700: #6d28d9;
+  --ds-color-sky-800: #5b21b6;
+  --ds-color-sky-900: #4c1d95;
+  --ds-color-navy-50: #f6f4fa;
+  --ds-color-navy-100: #e6e0f2;
+  --ds-color-navy-200: #cdc2e4;
+  --ds-color-navy-300: #ac9cce;
+  --ds-color-navy-400: #8975b3;
+  --ds-color-navy-500: #6b5699;
+  --ds-color-navy-600: #5b3f9e;
+  --ds-color-navy-700: #45307a;
+  --ds-color-navy-800: #351f66;
+  --ds-color-navy-900: #24104f;
+
+  /* 다크 모드의 배경과 면 */
+  --ds-color-midnight-600: #43386a;
+  --ds-color-midnight-700: #2c2348;
+  --ds-color-midnight-800: #1d1733;
+  --ds-color-midnight-900: #120d22;
+
+  /* ── 모서리 · 간격 · 테두리 두께 (의미 토큰) ─────────────────────────────────
+   * 컴포넌트는 이 의미 토큰만 씁니다. control 은 입력창 등, pill 은 버튼 · 배지입니다.
+   */
+  /* --ds-radius-control: var(--ds-radius-lg); */
+  /* --ds-radius-pill: var(--ds-radius-md); */
+  /* --ds-radius-container: var(--ds-radius-lg); */
+  /* --ds-spacing-inset-md: var(--ds-spacing-4); */
+  /* --ds-border-width-strong: var(--ds-border-width-2); */
+  /* --ds-border-width-focus: var(--ds-border-width-2); */
+
+  /* ── 타이포 묶음 ───────────────────────────────────────────────────────────
+   * 묶음마다 --ds-font-<용도>-<크기>-{size,weight,line-height,family} 가 있습니다.
+   * 예: 버튼 글자(label)를 굵게.
+   */
+  /* --ds-font-label-md-weight: var(--ds-font-weight-bold); */
+
+  /* ── 폰트 ─────────────────────────────────────────────────────────────────
+   * 다른 폰트를 쓰려면 폰트를 직접 불러온 뒤 이 변수를 바꿉니다. (fonts.css 는 빼도 됩니다)
+   * 모든 타이포 묶음의 family 가 이 변수를 참조하므로 함께 바뀝니다.
+   */
+  /* --ds-font-family-base: 'Your Font', system-ui, sans-serif; */
+}
+
+/* ── 다크 모드 ──────────────────────────────────────────────────────────────
+ * <html data-theme="dark"> 일 때만 쓰입니다. 위 :root 에서 의미 토큰을 바꿨다면
+ * 그 값이 다크에서도 그대로 쓰이므로, 다크 값을 여기에 따로 적으세요. (:root 보다 아래에 둡니다)
+ * 원색을 바꿨다면 두 모드에 함께 적용됩니다. 다크의 배경과 면은 midnight 을 참조합니다.
+ */
+[data-theme='dark'] {
+  /* --ds-color-primary: #2dd4bf; */
+  /* --ds-color-primary-pressed: #0f766e; */
+  /* --ds-color-text-on-primary: #042f2e; */
+  /* --ds-color-midnight-900: #071716; */
+  /* --ds-color-midnight-800: #0f2423; */
+}
